@@ -2,7 +2,7 @@
 
 ## Description
 
-I want to create a website for people who are interested in learning about musical instruments but are not sure where to start. The site will introduce different types of instruments and share some helpful tips for beginners who want to choose their first instrument.
+I want to create a website for people who are interested in learning about musical instruments but are not sure where to start. The site will introduce different types of instruments and share helpful tips for beginners who want to choose their first instrument.
 
 ## Key Facts/Inspiration
 
@@ -145,20 +145,60 @@ I kept the link spacing and border dimensions consistent between normal and hove
 
 I used the `li::marker` pseudo-element to replace the default list bullets with a musical note symbol. This gives the instrument list a visual detail that matches the website's musical theme while keeping the list content readable.
 
-Week 8: Responsive Layout & Flexbox/Grid Engineering
+## Week 8: Responsive Layout & Flexbox/Grid Engineering
 
-Global Wrapper and Responsive Images
+### Global Wrapper and Responsive Images
 
-I added a reusable .wrapper with a maximum width of 1100px to keep content centered. I also used max-inline-size: 100% on images and figures to prevent overflow.
+I added a reusable `.wrapper` with a maximum width of 1100px to keep content centered. I also used `max-inline-size: 100%` on images and figures to prevent overflow.
 
-Flexbox Navigation
+### Flexbox Navigation
 
-I used Flexbox to arrange the header and navigation. Removing the default UL margin and padding fixed unwanted spacing and improved alignment. I used gap to maintain consistent spacing between links.
+I used Flexbox to arrange the header and navigation. Removing the default UL margin and padding fixed unwanted spacing and improved alignment. I used `gap` to maintain consistent spacing between links.
 
-Responsive Grid and Breakpoint
+### Responsive Grid and Breakpoint
 
 I used CSS Grid to display the introduction text and image in one column on smaller screens and two equal columns above 700px. This breakpoint provides enough room for both columns.
 
-Responsive Typography and Nested Media Queries
+### Responsive Typography and Nested Media Queries
 
 I used nested media queries inside heading and layout selectors to adjust styles for wider screens. Keeping responsive rules near their related selectors makes the CSS easier to read and maintain.
+
+## Week 9: Final Deployment and Subpages
+
+### Final Deployment
+
+I created a `final` folder in my public GitHub repository and copied the complete website project into it, including the HTML files, CSS, and images. This folder contains the deployed version of my website.
+
+### Week 9 Sub Pages
+
+I added two new subpages to provide more detailed information about topics introduced on my existing website pages.
+
+**1. Understanding Instrument Families**
+
+This page explains different musical instrument families, including string, percussion, and keyboard instruments. I chose this topic because the Home page introduces popular instrument families but does not explain each group in detail.
+
+The new page is linked from the Popular Instrument Families section on the Home page and from the Choosing Your First Instrument page. These links allow visitors to explore the different instrument groups before deciding which instrument they want to learn.
+
+**2. Caring for Your Musical Instrument**
+
+This page explains basic instrument cleaning, proper storage, and regular maintenance. I chose this topic because beginners need to understand how to protect their instruments while learning and practicing.
+
+The new page is linked from the Instrument Tips page. This connection provides visitors with additional guidance about taking care of their instruments after learning basic practice habits.
+
+### Grid Layout and Responsive Design
+
+I created a unique three-column CSS Grid section on the Understanding Instrument Families page. Each column presents a different instrument family. On smaller screens, the grid changes to a single-column layout to make the content easier to read.
+
+I also maintained the existing responsive feature grid and used media queries to adjust the layout for different screen sizes.
+
+### Semantic Images and Captions
+
+I used semantic `<figure>` and `<figcaption>` elements to provide descriptions for informative images. The captions use a smaller italic font and a subtle border to distinguish them from the main content.
+
+### Second Hero Style
+
+I introduced a compact hero style for the two new subpages. Unlike the taller Home page hero, the compact hero uses a shorter gradient background and less vertical space. This allows visitors to reach the main content more quickly.
+
+### Navigation and Consistency
+
+I kept the same primary navigation, wrapper system, and site footer across the pages. I also used the `active-page` class to identify the current page in the navigation where applicable.
