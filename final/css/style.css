@@ -1,8 +1,25 @@
-/* Week 8 Project: Responsive Layout & Flexbox/Grid Engineering */
+/* Week 9 Final Project: Responsive Layout and Grid Engineering */
 
 /* Global Reset */
 * {
     box-sizing: border-box;
+}
+
+html {
+    max-inline-size: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    max-inline-size: 100%;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    font-size: 1.125rem;
+    color: #1F3A5F;
+    line-height: 1.6;
+    background-color: #F4F1EA;
 }
 
 img,
@@ -12,18 +29,8 @@ figure {
 
 img {
     display: block;
+    inline-size: 100%;
     block-size: auto;
-}
-
-/* General Page Styles */
-body {
-    margin: 0;
-    padding: 0;
-    font-family: Georgia, serif;
-    font-size: 1.125rem;
-    color: #1F3A5F;
-    line-height: 1.6;
-    background-color: #F4F1EA;
 }
 
 /* Global Wrapper */
@@ -37,24 +44,26 @@ body {
 h1 {
     text-align: center;
     font-size: 2rem;
-    line-height: 1.1;
-
-    @media (width > 700px) {
-        font-size: 2.5rem;
-    }
+    line-height: 1.2;
 }
 
 h2 {
     color: #2A9D8F;
     font-size: 1.5rem;
-    line-height: 1.1;
+    line-height: 1.2;
+}
 
-    @media (width > 700px) {
+@media (width > 700px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
         font-size: 1.75rem;
     }
 }
 
-/* Header and Flexbox Navigation */
+/* Header */
 header {
     padding-block: 1rem;
 }
@@ -63,40 +72,44 @@ header {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+}
 
-    @media (width > 700px) {
+@media (width > 700px) {
+    .header-wrapper {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
     }
 }
 
-/* Navigation */
+/* Primary Navigation */
 .primary-navigation {
     inline-size: 100%;
+}
 
-    ul {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem;
-        list-style: none;
-        margin: 0;
-        padding: 0;
+.primary-navigation ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
 
-        @media (width > 700px) {
-            justify-content: flex-end;
-        }
-    }
-
-    a {
-        display: inline-block;
-        text-decoration: none;
-        font-weight: bold;
+@media (width > 700px) {
+    .primary-navigation ul {
+        justify-content: flex-end;
     }
 }
 
-/* Link Pseudo-Class States */
+.primary-navigation a {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Link States */
 a:link,
 a:visited {
     color: #2A9D8F;
@@ -106,7 +119,6 @@ a:visited {
     border-radius: 4px;
 }
 
-/* Hover and Keyboard Focus States */
 a:hover,
 a:focus-visible {
     background-color: #1F3A5F;
@@ -115,10 +127,17 @@ a:focus-visible {
     outline-offset: 2px;
 }
 
-/* Active Link State */
 a:active {
     color: #F4F1EA;
     background-color: #1F3A5F;
+}
+
+/* Active Navigation Page */
+.primary-navigation a.active-page {
+    color: #FFFFFF;
+    background-color: #1F3A5F;
+    border-radius: 5px;
+    padding: 6px 10px;
 }
 
 /* Figure and Image Styles */
@@ -132,12 +151,14 @@ figure img {
 }
 
 figcaption {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-style: italic;
     margin-block-start: 0.5rem;
+    padding: 0.5rem;
+    border-inline-start: 3px solid #2A9D8F;
 }
 
-/* Hero Section */
+/* Main Hero Section */
 .hero-section {
     background-image:
         linear-gradient(
@@ -166,15 +187,94 @@ figcaption {
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-/* Responsive Feature Grid */
+/* Second Hero Style for Subpages */
+.compact-hero {
+    background-color: #2A9D8F;
+    background-image: linear-gradient(
+        120deg,
+        #1F3A5F,
+        #2A9D8F
+    );
+    color: #FFFFFF;
+    text-align: center;
+    padding-block: 2rem;
+    margin-block-end: 2rem;
+}
+
+.compact-hero h2 {
+    color: #FFFFFF;
+}
+
+.compact-hero p {
+    max-inline-size: 700px;
+    margin-inline: auto;
+}
+
+/* Grid 1: Existing Home Page Feature Grid */
 .feature-grid {
     display: grid;
+    grid-template-columns: 1fr;
     gap: 2rem;
+}
 
-    @media (width > 700px) {
+@media (width > 700px) {
+    .feature-grid {
         grid-template-columns: 1fr 1fr;
         align-items: center;
     }
+}
+
+/* Grid 2: Instrument Family Grid */
+.instrument-family-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-block: 2rem;
+}
+
+.instrument-family-grid article {
+    margin: 0;
+    padding: 1.5rem;
+    border: 2px solid #2A9D8F;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+}
+
+@media (width > 700px) {
+    .instrument-family-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+    }
+}
+
+/* Grid 3: Instrument Care Grid */
+.instrument-care-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-block: 2rem;
+}
+
+.instrument-care-grid article {
+    margin: 0;
+    padding: 1.5rem;
+    background-color: #FFFFFF;
+    border: 2px solid #1F3A5F;
+    border-radius: 10px;
+}
+
+@media (width > 700px) {
+    .instrument-care-grid {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: stretch;
+    }
+}
+
+/* Full-Width Headings Inside Grid Sections */
+.feature-grid > h2,
+.instrument-family-grid > h2,
+.instrument-care-grid > h2 {
+    grid-column: 1 / -1;
 }
 
 /* Section Styles */
@@ -222,7 +322,7 @@ li::marker {
     font-size: 1.1em;
 }
 
-/* CTA Box Styles */
+/* CTA Box */
 .cta-box {
     max-inline-size: 650px;
     margin-block: 60px;
@@ -239,7 +339,7 @@ li::marker {
     color: #FFFFFF;
 }
 
-/* CTA Button Styles */
+/* CTA Button */
 .cta-button:link,
 .cta-button:visited {
     display: inline-block;
@@ -259,7 +359,7 @@ li::marker {
     outline-offset: 2px;
 }
 
-/* Footer Styles */
+/* Footer */
 .site-footer {
     background-color: #1F3A5F;
     color: #FFFFFF;
@@ -316,4 +416,29 @@ li::marker {
     color: #FFFFFF;
     padding: 2px 6px;
     border-radius: 4px;
+}
+
+/* Mobile Responsive Layout */
+@media (max-width: 700px) {
+    .wrapper {
+        padding-inline: 15px;
+    }
+
+    .hero-section {
+        min-block-size: auto;
+        padding-block: 3rem;
+    }
+
+    .instrument-family-grid,
+    .instrument-care-grid {
+        grid-template-columns: 1fr;
+    }
+
+    article {
+        padding: 1.25rem;
+    }
+
+    .cta-box {
+        padding: 20px;
+    }
 }
